@@ -4,7 +4,11 @@ import { useAuth } from '../context/AuthContext'
 function Navbar() {
   const { logout, user} = useAuth()
   return (
+    
     <nav>
+      <link rel="preconnect" href="https://fonts.googleapis.com" />
+      <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+      <link href="https://fonts.googleapis.com/css2?family=Audiowide&display=swap" rel="stylesheet"></link>
       <Link to='/'>Homepage</Link> 
       {user 
       ? 
@@ -17,6 +21,7 @@ function Navbar() {
         <Link to='/sign-up'>Sign Up</Link>
         <Link to='/sign-in'>Sign In</Link>
       </>)}
+
     </nav>
   )
 }

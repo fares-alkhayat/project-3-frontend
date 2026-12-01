@@ -61,12 +61,12 @@ export async function createReview(restaurantID, reviewBody){
     return response.data
 }
 
-export async function editReview(restaurantID,oneReviewID){
-    const response = await api.put(`/restaurants/${restaurantID}/review/${oneReviewID}`)
-    return response.data
-}
+// export async function editReview(restaurantID,oneReviewID){
+//     const response = await api.put(`/restaurants/${restaurantID}/review/${oneReviewID}`)
+//     return response.data
+// }
 
-export async function deleteReview(restaurantID,oneReviewID){
-    const response = await api.delete(`/restaurants/${restaurantID}/review/${oneReviewID}`)
-    return response.data
-}
+// export async function deleteReview(restaurantID,oneReviewID){
+//     const response = await api.delete(`/restaurants/${restaurantID}/review/${oneReviewID}`)
+//     return response.data
+// }

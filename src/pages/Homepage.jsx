@@ -1,9 +1,33 @@
 import React from 'react'
+import { useState, useEffect } from 'react'
+import { Link } from "react-router"
+import { getAllRestaurants } from "../services/restaurantService"
 
 function Homepage() {
+  const [ restaurants, setRestaurants ] = useState ([])
+
+  async function loadRestaurants(){
+    const response = await getAllRestaurants()
+    console.log(response)
+    setRestaurants(response)
+  }
+
+  useEffect(()=>{
+    loadRestaurants()
+  },[])
+
   return (
-    <h1>Welcome to QuickBite! What would you like?</h1>
-  )
+    <div>
+      <h1>Homepage</h1>
+
+      {restaurants.map((oneRestaurant)=>
+      <div key={oneRestaurant._id}>
+        <h2>{oneRestaurant.restaurantName}</h2>
+        <Link to={`/restaurants/${oneRestaurant._id}`}>See details</Link>
+    </div>
+  )}
+</div>
+)
 }
 
 export default Homepage

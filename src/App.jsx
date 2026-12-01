@@ -12,6 +12,7 @@ import RestaurantDetails from "./pages/Restaurants/RestaurantDetails";
 import EditRestaurant from "./pages/Restaurants/EditRestaurant";
 import RestaurantMenu from "./pages/Menus/RestaurantMenu"
 import Cart from "./pages/Cart/Cart"
+import CreateMenuItem from "./pages/Restaurants/CreateMenuItem";
 
 
 function App() {
@@ -27,8 +28,8 @@ function App() {
         <Route path="/restaurants" element={<ProtectedRoute><RestaurantList/></ProtectedRoute>}></Route>
         <Route path="/restaurants/create" element={<ProtectedRoute><CreateRestaurant/></ProtectedRoute>}></Route>
         <Route path="/restaurants/:restaurantID" element={<ProtectedRoute><RestaurantDetails/></ProtectedRoute>}></Route>
+        <Route path="/restaurants/:restaurantID/create-item" element={<ProtectedRoute><CreateMenuItem/></ProtectedRoute>}></Route>
         <Route path="/restaurants/:restaurantID/edit" element={<ProtectedRoute><EditRestaurant/></ProtectedRoute>}></Route>
-        <Route path="/restaurants/:restaurantID/menu" element={<ProtectedRoute><RestaurantMenu/></ProtectedRoute>}></Route>
         <Route path="/cart/" element={<ProtectedRoute><Cart/></ProtectedRoute>}></Route>
       </Routes>
     </div>

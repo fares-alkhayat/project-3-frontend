@@ -3,14 +3,19 @@ import { Link, useParams, useNavigate } from "react-router";
 import {
   deleteRestaurantById,
   getRestaurantById,
+  getMenuItems,
+  getReviews,
+  createReview,
+  editReview,
+  deleteReview,
 } from "../../services/restaurantService";
 
 import { useAuth } from "../../context/AuthContext";
 
 function RestaurantDetails() {
-  const [error, setError] = useState(null);
   const [restaurants, setRestaurants] = useState(null);
   const [reviews, setReviews] = useState([]);
+  const [menuItems, setMenuItems] = useState([]);
   const [formData, setFormData] = useState({
     text: "",
     rating: "",
@@ -20,7 +25,20 @@ function RestaurantDetails() {
 
   async function loadRestaurantDetails() {
     const response = await getRestaurantById(restaurantID);
+    console.log(response);
     setRestaurants(response.restaurant);
+  }
+
+  async function loadMenuItems() {
+    const response = await getMenuItems(restaurantID);
+    console.log('menu items', response);
+    setMenuItems(response.menu);
+  }
+
+  async function loadReviews() {
+    const response = await getReviews(restaurantID);
+    console.log('this is reviews', response);
+    setReviews(response);
   }
 
   async function handleDeleteRestaurant() {
@@ -31,6 +49,7 @@ function RestaurantDetails() {
   const navigate = useNavigate();
 
   const { user } = useAuth();
+  console.log(user);
 
   function handleChange(event) {
     setFormData({ ...formData, [event.target.name]: event.target.value });
@@ -40,7 +59,6 @@ function RestaurantDetails() {
     event.preventDefault();
 
     const response = await createReview(restaurantID, formData);
-    loadRestaurantDetails();
     setFormData({
       text: "",
       rating: "",
@@ -49,6 +67,8 @@ function RestaurantDetails() {
 
   useEffect(() => {
     loadRestaurantDetails();
+    loadMenuItems();
+    loadReviews();
   }, []);
 
   return (
@@ -58,9 +78,10 @@ function RestaurantDetails() {
         <>
           <img src={restaurants.pictureUrl}></img>
           <p>Name: {restaurants.restaurantName}</p>
+          <p>Owner: {restaurants._owner}</p>
           <p>Location: {restaurants.location}</p>
 
-          {user._id === restaurants.owner._id ? (
+          {user._id === restaurants.owner ? (
             <>
               <button onClick={handleDeleteRestaurant}>
                 Delete Restaurant
@@ -70,7 +91,53 @@ function RestaurantDetails() {
           ) : null}
         </>
       ) : null}
-      <p>{error}</p>
+
+      <h2>Place a review!</h2>
+      <form onSubmit={handleSubmit}>
+        <label htmlFor="text">Text:</label>
+        <input
+          type="text"
+          id="text"
+          name="text"
+          value={formData.text}
+          onChange={handleChange}
+        />
+
+        <label htmlFor="rating">Rating:</label>
+        <select onChange={handleChange} name="rating" id="rating">
+          <option>Select...</option>
+          <option value="5">★★★★★ - Excellent</option>
+          <option value="4">★★★★☆ - Good</option>
+          <option value="3">★★★☆☆ - Average</option>
+          <option value="2">★★☆☆☆ - Bad</option>
+          <option value="1">★☆☆☆☆ - Poor</option>
+        </select>
+        <button>Create Review</button>
+      </form>
+
+      <h1>Menu Items</h1>
+
+      { menuItems && menuItems.map((oneMenuItem) => (
+        <div key={oneMenuItem._id}>
+          <img src={oneMenuItem.pictureUrl}></img>
+          <p>Name: {oneMenuItem.dishName}</p>
+          <p>Price: {oneMenuItem.price}</p>
+          <button>Add to Cart</button>
+        </div>
+      ))}
+
+      <h1>Reviews</h1>
+
+      {reviews &&
+        reviews.map((oneReview) => (
+          <div key={oneReview._id}>
+            <p>
+              Review by {oneReview.user} at {oneReview.createdAt}
+            </p>
+            <p>"{oneReview.text}"</p>
+            <p>Rating: {oneReview.rating}</p>
+          </div>
+        ))}
     </div>
   );
 }

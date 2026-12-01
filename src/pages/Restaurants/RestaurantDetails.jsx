@@ -6,8 +6,6 @@ import {
   getMenuItems,
   getReviews,
   createReview,
-  editReview,
-  deleteReview,
 } from "../../services/restaurantService";
 
 import { useAuth } from "../../context/AuthContext";
@@ -134,7 +132,7 @@ function RestaurantDetails() {
         reviews.map((oneReview) => (
           <div key={oneReview._id}>
             <p>
-              Review by {oneReview.user} at {oneReview.createdAt}
+              Review by {oneReview.user.username} at {oneReview.createdAt}
             </p>
             <p>"{oneReview.text}"</p>
             <p>Rating: {oneReview.rating}</p>

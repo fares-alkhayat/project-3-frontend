@@ -24,3 +24,43 @@ export async function deleteRestaurantById(restaurantID){
     const response = await api.delete(`/restaurants/${restaurantID}`)
     return response.data
 }
+
+export async function getMenuItems(restaurantID){
+    const response = await api.get(`/restaurants/${restaurantID}/`)
+    return response.data
+}
+
+export async function addMenuItems(restaurantID){
+    const response = await api.post(`/restaurants/${restaurantID}/`)
+    return response.data
+}
+
+export async function editMenuItems(restaurantID, menuItemID){
+    const response = await api.get(`/restaurants/${restaurantID}/${menuItemID}`)
+    return response.data
+}
+
+export async function deleteMenuItems(restaurantID, menuItemID){
+    const response = await api.get(`/restaurants/${restaurantID}/${menuItemID}`)
+    return response.data
+}
+
+export async function getReviews(restaurantID){
+    const response = await api.get(`/restaurants/${restaurantID}/`)
+}
+
+export async function getOneReview(restaurantID,oneReviewID){
+    const response = await api.get(`/restaurants/${restaurantID}/${oneReviewID}`)
+}
+
+export async function createReview(restaurantID){
+    const response = await api.post(`/restaurants/${restaurantID}/`)
+}
+
+export async function editReview(restaurantID,oneReviewID){
+    const response = await api.put(`/restaurants/${restaurantID}/${oneReviewID}`)
+}
+
+export async function deleteReview(restaurantID,oneReviewID){
+    const response = await api.delete(`/restaurants/${restaurantID}/${oneReviewID}`)
+}

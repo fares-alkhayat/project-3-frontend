@@ -27,6 +27,8 @@ function RestaurantDetails() {
     const response = await getRestaurantById(restaurantID);
     console.log(response);
     setRestaurants(response.restaurant);
+    console.log(response.reviews)
+        // setReviews(response.reviews);
   }
 
   async function loadMenuItems() {

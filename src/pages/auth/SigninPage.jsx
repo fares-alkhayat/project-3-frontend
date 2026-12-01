@@ -3,7 +3,7 @@
 import { useState, useContext } from "react";
 import { useNavigate } from "react-router";
 
-import { signIn } from "../../services/authService";
+import { signIn, doesUserHaveRestaurant } from "../../services/authService";
 import { useAuth } from "../../context/AuthContext";
 
 const SignInForm = ({}) => {
@@ -28,9 +28,13 @@ const SignInForm = ({}) => {
       const signedInUser = await signIn(formData);
 
       setUser(signedInUser);
-
       if (signedInUser?.role === "restaurant") {
-        navigate("/restaurants/create");
+        const response = await doesUserHaveRestaurant();
+        if (response?.owner === user._id) {
+          navigate("/");
+        } else {
+          navigate("/restaurants/create");
+        }
       } else if (signedInUser?.role === "user") {
         navigate("/dashboard");
       }

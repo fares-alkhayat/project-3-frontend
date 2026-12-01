@@ -1,22 +1,88 @@
 import { useState, useEffect } from "react";
 import { useNavigate } from "react-router";
-import { createRestaurant } from "../../services/restaurantService";
+import {
+  createRestaurant,
+  getAllCategory,
+} from "../../services/restaurantService";
 
 function CreateRestaurant() {
-  const [formData, setFormData] = useState(null);
+  const [error, setError] = useState(null);
+  const [formData, setFormData] = useState({
+    restaurantName: "",
+    location: "",
+    pictureUrl: "",
+  });
   const navigate = useNavigate();
   const [categories, setCategories] = useState([]);
+
   async function loadCategories() {
-    const response = await createRestaurant();
-    setCategories(response);
+    try {
+      const response = await getAllCategory();
+      setCategories(response);
+    } catch (err) {
+      setError(err.response.data.message);
+    }
   }
   useEffect(() => {
     loadCategories();
   }, []);
-  console.log(categories);
+
+  function handleChange(event) {
+    setFormData({ ...formData, [event.target.name]: event.target.value });
+  }
+
+  async function handleSubmit(event) {
+    try {
+      event.preventDefault();
+      const response = await createRestaurant(formData);
+      navigate("/");
+    } catch (err) {
+      setError(err.response.data.message);
+    }
+  }
   return (
     <div>
       <h1>create Your restaurant</h1>
+      <form onSubmit={handleSubmit}>
+        <label htmlFor="restaurantName">Restaurant Name:</label>
+        <input
+          id="restaurantName"
+          name="restaurantName"
+          type="text"
+          onChange={handleChange}
+          value={formData.restaurantName}
+          required
+        ></input>
+        <label htmlFor="location">location:</label>
+        <input
+          id="location"
+          name="location"
+          type="text"
+          onChange={handleChange}
+          value={formData.location}
+          required
+        ></input>
+        <label htmlFor="pictureUrl">restaurant picture link:</label>
+        <input
+          id="pictureUrl"
+          name="pictureUrl"
+          type="text"
+          onChange={handleChange}
+          value={formData.pictureUrl}
+          required
+        ></input>
+
+        <label htmlFor="category">Category</label>
+        <select onChange={handleChange} name="category" id="category">
+          {categories.map((oneCategory) => (
+            <option value={oneCategory._id} key={oneCategory._id}>
+              {oneCategory.category}
+            </option>
+          ))}
+        </select>
+        <button>Create restaurant</button>
+        <p>{error}</p>
+      </form>
     </div>
   );
 }

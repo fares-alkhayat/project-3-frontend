@@ -1,18 +1,18 @@
 
 import api from './api'
 
-async function signUp(formData){
-    const response = await api.post('/auth/sign-up',formData)
+async function signUp(formData) {
+    const response = await api.post('/auth/sign-up', formData)
 }
 
-async function signIn(formData){
-    const response = await api.post('/auth/sign-in',formData)
+async function signIn(formData) {
+    const response = await api.post('/auth/sign-in', formData)
     localStorage.setItem('token', response.data.accessToken);
     return response.data.user
 }
 
 
-async function getCurrentUser(){
+async function getCurrentUser() {
 
     const response = await api.get(
         "/auth/me"
@@ -23,18 +23,24 @@ async function getCurrentUser(){
 
 }
 
+async function doesUserHaveRestaurant() {
+    const response = await api.get('/auth')
+    return response.data
+}
 
 
-function logout(){
+
+function logout() {
 
     localStorage.removeItem("token");
 
 }
 
 export {
-  signUp,
-  signIn,
-  getCurrentUser,
-  logout
+    signUp,
+    signIn,
+    getCurrentUser,
+    logout,
+    doesUserHaveRestaurant
 };
 

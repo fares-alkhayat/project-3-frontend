@@ -11,15 +11,16 @@ import CreateRestaurant from "./pages/Restaurants/CreateRestaurant";
 import RestaurantDetails from "./pages/Restaurants/RestaurantDetails";
 import EditRestaurant from "./pages/Restaurants/EditRestaurant";
 import RestaurantMenu from "./pages/Menus/RestaurantMenu";
+import CreateMenuItem from "./pages/Restaurants/CreateMenuItem";
 
 import ApproveRestaurant from "./pages/admin/ApproveRestaurant";
 import AdminUsers from "./pages/admin/AdminUsers";
 import CreateCategory from "./pages/admin/CreateCategory";
 import AllCategory from "./pages/admin/AllCategory";
-import CreateMenuItem from "./pages/Restaurants/CreateMenuItem";
 import EditMenuItem from "./pages/Restaurants/EditMenuItem";
+import Cart from "./pages/Cart/Cart";
+import EditCategory from "./pages/admin/EditCategory";
 
-import Cart from "./pages/Cart/Cart"
 import "./App.css";
 
 function App() {

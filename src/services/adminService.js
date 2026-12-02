@@ -45,6 +45,11 @@ async function deleteCategory(categoryID) {
     return response.data
 }
 
+async function getOneCategory(categoryID) {
+    const response = await api.get(`/category/${categoryID}`)
+    return response.data
+}
+
 export {
     deleteUser,
     restoreUser,
@@ -54,5 +59,6 @@ export {
     disApproveRestaurant,
     createCategories,
     editCategory,
-    deleteCategory
+    deleteCategory,
+    getOneCategory
 }

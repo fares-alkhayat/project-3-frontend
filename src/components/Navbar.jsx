@@ -1,8 +1,8 @@
-import { Link } from 'react-router'
-import { useAuth } from '../context/AuthContext'
+import { Link } from "react-router";
+import { useAuth } from "../context/AuthContext";
 
 function Navbar() {
-  const { logout, user} = useAuth()
+  const { logout, user } = useAuth();
   return (
     
     <nav className="site-nav">
@@ -21,9 +21,17 @@ function Navbar() {
         <Link to='/sign-up'>Sign Up</Link>
         <Link to='/sign-in'>Sign In</Link>
       </>)}
+             {user?.role === "admin" ? (
+        <div>
+          <Link to="/admin/category">categories</Link>
+          <Link to="/admin/create/category">Create a category</Link>
+          <Link to="/admin/users">Users</Link>
+          <Link to="/admin/restaurants">Restaurants</Link>
+        </div>
+      ) : null}
 
     </nav>
-  )
+  );
 }
 
-export default Navbar
+export default Navbar;

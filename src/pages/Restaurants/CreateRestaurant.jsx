@@ -21,6 +21,9 @@ function CreateRestaurant() {
       setCategories(response);
     } catch (err) {
       setError(err.response.data.message);
+      setTimeout(() => {
+        setError("");
+      }, 10000);
     }
   }
   useEffect(() => {
@@ -38,6 +41,9 @@ function CreateRestaurant() {
       navigate("/");
     } catch (err) {
       setError(err.response.data.message);
+      setTimeout(() => {
+        setError("");
+      }, 10000);
     }
   }
   return (
@@ -73,7 +79,8 @@ function CreateRestaurant() {
         ></input>
 
         <label htmlFor="category">Category</label>
-        <select onChange={handleChange} name="category" id="category">
+        <select required onChange={handleChange} name="category" id="category">
+          <option value={""}>---------------</option>
           {categories.map((oneCategory) => (
             <option value={oneCategory._id} key={oneCategory._id}>
               {oneCategory.category}

@@ -11,6 +11,7 @@ import {
 import { useAuth } from "../../context/AuthContext";
 
 function RestaurantDetails() {
+  const [error, setError] = useState(null);
   const [restaurants, setRestaurants] = useState(null);
   const [reviews, setReviews] = useState([]);
   const [menuItems, setMenuItems] = useState([]);
@@ -22,29 +23,41 @@ function RestaurantDetails() {
   const { restaurantID } = useParams();
 
   async function loadRestaurantDetails() {
+    try {
     const response = await getRestaurantById(restaurantID);
     console.log(response);
     setRestaurants(response.restaurant);
-    console.log(response.reviews)
+    console.log(response.reviews) }
+    catch (err) {
+      setError(err.response.data.message)
+    }
         // setReviews(response.reviews);
   }
 
   async function loadMenuItems() {
+    try {
     const response = await getMenuItems(restaurantID);
     console.log('menu items', response);
     setMenuItems(response.menu);
   }
+    catch (err) {
+      setError(err.response.data.message) }
+    }
 
   async function loadReviews() {
+    try {
     const response = await getReviews(restaurantID);
     console.log('this is reviews', response);
     setReviews(response);
-  }
+  }     catch (err) {
+      setError(err.response.data.message) } }
 
   async function handleDeleteRestaurant() {
+    try {
     await deleteRestaurantById(restaurantID);
     navigate("/restaurants");
-  }
+  }     catch (err) {
+      setError(err.response.data.message) } }
 
   const navigate = useNavigate();
 
@@ -56,14 +69,17 @@ function RestaurantDetails() {
   }
 
   async function handleSubmit(event) {
+    
     event.preventDefault();
 
     const response = await createReview(restaurantID, formData);
+    try {
     setFormData({
       text: "",
       rating: "",
     });
-  }
+  }   catch (err) {
+      setError(err.response.data.message) } }
 
   useEffect(() => {
     loadRestaurantDetails();

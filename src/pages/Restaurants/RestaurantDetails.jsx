@@ -107,6 +107,7 @@ function RestaurantDetails() {
           ) : null}
         </>
       ) : null}
+        <Link to={`/restaurants/${restaurantID}/edit`}>Edit Resturaunt</Link>
 
       <h2>Place a review!</h2>
       <form onSubmit={handleSubmit}>
@@ -118,6 +119,7 @@ function RestaurantDetails() {
           value={formData.text}
           onChange={handleChange}
         />
+
 
         <label htmlFor="rating">Rating:</label>
         <select onChange={handleChange} name="rating" id="rating">

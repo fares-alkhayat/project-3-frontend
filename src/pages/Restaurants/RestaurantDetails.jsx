@@ -94,20 +94,19 @@ function RestaurantDetails() {
         <>
           <img src={restaurants.pictureUrl}></img>
           <p>Name: {restaurants.restaurantName}</p>
-          <p>Owner: {restaurants._owner}</p>
+          <p>Owner: {restaurants.owner.username}</p>
           <p>Location: {restaurants.location}</p>
 
-          {user._id === restaurants.owner ? (
+          {user._id === restaurants.owner._id ? (
             <>
               <button onClick={handleDeleteRestaurant}>
                 Delete Restaurant
-              </button>
-              <Link to={`/restaurant/${restaurantID}/edit`}>Edit</Link>{" "}
+              </button><br></br>
+              <Link to={`/restaurants/${restaurantID}/edit`}>Edit Restaurant</Link>{" "}
             </>
           ) : null}
         </>
       ) : null}
-        <Link to={`/restaurants/${restaurantID}/edit`}>Edit Resturaunt</Link>
 
       <h2>Place a review!</h2>
       <form onSubmit={handleSubmit}>

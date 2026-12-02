@@ -34,22 +34,22 @@ export async function getMenuItems(restaurantID) {
 }
 
 export async function getOneMenuItem(restaurantID, menuItemID){
-    const response = await api.get(`/restaurants/${restaurantID}/${menuItemID}`)
+    const response = await api.get(`/menus/${restaurantID}/${menuItemID}`)
     return response.data
 }
 
-export async function addMenuItems(restaurantID){
-    const response = await api.post(`/restaurants/${restaurantID}/`)
+export async function addMenuItems(restaurantID, menuItemBody){
+    const response = await api.post(`/menus/${restaurantID}`, menuItemBody)
     return response.data
 }
 
-export async function editMenuItems(restaurantID, menuItemID) {
-    const response = await api.get(`/restaurants/${restaurantID}/${menuItemID}`)
+export async function editMenuItems(restaurantID, menuItemID, formData){
+    const response = await api.put(`/menus/${restaurantID}/${menuItemID}`, formData)
     return response.data
 }
 
-export async function deleteMenuItems(restaurantID, menuItemID) {
-    const response = await api.get(`/restaurants/${restaurantID}/${menuItemID}`)
+export async function deleteMenuItems(restaurantID, menuItemID){
+    const response = await api.delete(`/menus/${restaurantID}/${menuItemID}`)
     return response.data
 }
 

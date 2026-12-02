@@ -6,6 +6,7 @@ import {
   getMenuItems,
   getReviews,
   createReview,
+  deleteMenuItems,
 } from "../../services/restaurantService";
 
 import { useAuth } from "../../context/AuthContext";
@@ -59,6 +60,14 @@ function RestaurantDetails() {
   }     catch (err) {
       setError(err.response.data.message) } }
 
+  async function handleDeleteMenuItem(menuItemID) {
+    try {
+    await deleteMenuItems(restaurantID, menuItemID);
+    navigate(`/restaurants`);
+  }     catch (err) {
+      setError(err.response.data.message) }
+    }
+
   const navigate = useNavigate();
 
   const { user } = useAuth();
@@ -103,10 +112,31 @@ function RestaurantDetails() {
                 Delete Restaurant
               </button><br></br>
               <Link to={`/restaurants/${restaurantID}/edit`}>Edit Restaurant</Link>{" "}
+              <Link to={`/restaurants/${restaurantID}/create-item`}>Create Dish</Link>{" "}
             </>
           ) : null}
         </>
       ) : null}
+
+      <h1>Menu Items</h1>
+
+
+
+      { menuItems && menuItems.map((oneMenuItem) => (
+        <div key={oneMenuItem._id}>
+          <img src={oneMenuItem.pictureUrl}></img>
+          <p>Name: {oneMenuItem.dishName}</p>
+          <p>Price: {oneMenuItem.price}</p>
+          <button>Add to Cart</button>
+          {user._id === restaurants.owner._id ? (
+            <>
+              <Link to={`/restaurants/${restaurantID}/${oneMenuItem._id}/edit`}>Edit Dish</Link>{" "}
+              <button onClick={() => {handleDeleteMenuItem(oneMenuItem._id)}}>Delete Dish</button></>
+) : null}
+        </div>
+      ))}
+
+      <h1>Reviews</h1>
 
       <h2>Place a review!</h2>
       <form onSubmit={handleSubmit}>
@@ -131,19 +161,6 @@ function RestaurantDetails() {
         </select>
         <button>Create Review</button>
       </form>
-
-      <h1>Menu Items</h1>
-
-      { menuItems && menuItems.map((oneMenuItem) => (
-        <div key={oneMenuItem._id}>
-          <img src={oneMenuItem.pictureUrl}></img>
-          <p>Name: {oneMenuItem.dishName}</p>
-          <p>Price: {oneMenuItem.price}</p>
-          <button>Add to Cart</button>
-        </div>
-      ))}
-
-      <h1>Reviews</h1>
 
       {reviews &&
         reviews.map((oneReview) => (

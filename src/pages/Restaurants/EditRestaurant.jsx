@@ -57,9 +57,13 @@ function EditRestaurant() {
     }
   }
   return (
-  <div>
-      <h1>edit Your restaurant</h1>
-      <form onSubmit={handleSubmit}>
+  <div className="restaurant-form-page">
+      <header className="page-heading">
+        <p className="eyebrow">KEEP YOUR PLACE FRESH</p>
+        <h1>Edit your <span>restaurant.</span></h1>
+        <p className="page-intro">Update the details so guests know what to expect.</p>
+      </header>
+      <form className="restaurant-form" onSubmit={handleSubmit}>
         <label htmlFor="restaurantName">Restaurant Name:</label>
         <input
           id="restaurantName"
@@ -97,7 +101,7 @@ function EditRestaurant() {
           ))}
         </select>
         <button>edit restaurant</button>
-        <p>{error}</p>
+        <p className="error">{error}</p>
       </form>
     </div>
   );

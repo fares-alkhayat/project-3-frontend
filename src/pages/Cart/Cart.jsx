@@ -2,6 +2,7 @@
 import { useEffect, useState } from "react"
 import { getCart } from "../../services/cartService"
 
+
 function Cart() {
   const [cart, setCart] = useState()
 
@@ -10,15 +11,17 @@ function Cart() {
     setCart(response)
   }
 
+
   useEffect(() => {
     loadCart()
   }, [])
 
   return (
-    <div>
-      <h1>Cart</h1>
+    <div className="cart-page">
+      <p className="eyebrow">YOUR GOOD STUFF</p>
+      <h1>Your <span>cart.</span></h1>
       {cart && cart.menuItem && cart.menuItem.map((oneMenuItem) =>
-        <div key={oneMenuItem._id}>
+        <div className="cart-item" key={oneMenuItem._id}>
           <img src={oneMenuItem.pictureUrl}></img>
           <p>Name: {oneMenuItem.dishName}</p>
           <p>Price: {oneMenuItem.price}</p>

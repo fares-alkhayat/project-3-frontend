@@ -47,9 +47,13 @@ function CreateRestaurant() {
     }
   }
   return (
-    <div>
-      <h1>create Your restaurant</h1>
-      <form onSubmit={handleSubmit}>
+    <div className="restaurant-form-page">
+      <header className="page-heading">
+        <p className="eyebrow">PUT YOUR PLACE ON THE MAP</p>
+        <h1>Create a <span>restaurant.</span></h1>
+        <p className="page-intro">Tell everyone where the good stuff is happening.</p>
+      </header>
+      <form className="restaurant-form" onSubmit={handleSubmit}>
         <label htmlFor="restaurantName">Restaurant Name:</label>
         <input
           id="restaurantName"
@@ -88,7 +92,7 @@ function CreateRestaurant() {
           ))}
         </select>
         <button>Create restaurant</button>
-        <p>{error}</p>
+        <p className="error">{error}</p>
       </form>
     </div>
   );

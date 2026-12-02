@@ -5,11 +5,11 @@ function Navbar() {
   const { logout, user} = useAuth()
   return (
     
-    <nav>
+    <nav className="site-nav">
       <link rel="preconnect" href="https://fonts.googleapis.com" />
       <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
       <link href="https://fonts.googleapis.com/css2?family=Audiowide&display=swap" rel="stylesheet"></link>
-      <Link to='/'>Homepage</Link> 
+      <Link className="nav-brand" to='/'>After Hours<span> / EATS</span></Link>
       {user 
       ? 
       (<>

@@ -24,3 +24,8 @@ export async function clearCart(cartId) {
   const response = await api.delete(`/carts/${cartId}/all`);
   return response.data;
 }
+
+export async function addItemToCart(menuItemId) {
+  const response = await api.put(`/carts/${menuItemId}`);
+  return response.data;
+}

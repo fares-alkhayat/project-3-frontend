@@ -6,8 +6,8 @@ QuickBite is a food delivery service that serves all kinds of cuisines and food 
 
 ## Live Application
 
-- **Frontend:** Deployed frontend
-- **Backend API:** Deployed Backend
+- **Frontend:** [Deployed frontend](https://project-3-frontend-ur1x.netlify.app/)
+- **Backend API:** [Deployed Backend](https://project-3-backend-jcf0.onrender.com)
 - **Backend Repository:** [Backend Github Repository](https://github.com/fares-alkhayat/project-3-backend)
 
 ## Screenshots

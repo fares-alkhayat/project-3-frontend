@@ -20,12 +20,14 @@ import CreateMenuItem from "./pages/Restaurants/CreateMenuItem";
 import EditMenuItem from "./pages/Restaurants/EditMenuItem";
 
 import Cart from "./pages/Cart/Cart"
+import "./App.css";
 
 function App() {
   return (
-    <div>
+    <div className="site-app">
       <Navbar />
-      <Routes>
+      <div className="site-content">
+        <Routes>
         <Route path="/" element={<Homepage />} />
         <Route path="/sign-up" element={<SignupPage />} />
         <Route path="/sign-in" element={<SignInPage />} />
@@ -125,7 +127,8 @@ function App() {
         <Route path="/restaurants/:restaurantID/:menuItemID/edit" element={<ProtectedRoute><EditMenuItem/></ProtectedRoute>}></Route>
         <Route path="/restaurants/:restaurantID/edit" element={<ProtectedRoute><EditRestaurant/></ProtectedRoute>}></Route>
         <Route path="/cart/" element={<ProtectedRoute><Cart/></ProtectedRoute>}></Route>
-      </Routes>
+        </Routes>
+      </div>
     </div>
   );
 }

@@ -10,6 +10,8 @@ import {
 } from "../../services/restaurantService";
 
 import { useAuth } from "../../context/AuthContext";
+import { addItemToCart } from "../../services/cartService";
+
 
 function RestaurantDetails() {
   const [error, setError] = useState(null);
@@ -76,7 +78,14 @@ function RestaurantDetails() {
   function handleChange(event) {
     setFormData({ ...formData, [event.target.name]: event.target.value });
   }
-
+async function handleAddToCart(itemId) {
+  try {
+    const response = await addItemToCart(itemId)
+  } catch (error) {
+    console.log(error)
+  }
+  
+}
   async function handleSubmit(event) {
     
     event.preventDefault();
@@ -97,7 +106,7 @@ function RestaurantDetails() {
   }, []);
 
   return (
-    <div>
+    <div className="restaurant-detail-page">
       <h1>Restaurant Details</h1>
       {restaurants ? (
         <>
@@ -107,13 +116,13 @@ function RestaurantDetails() {
           <p>Location: {restaurants.location}</p>
 
           {user._id === restaurants.owner._id ? (
-            <>
-              <button onClick={handleDeleteRestaurant}>
+            <div className="restaurant-actions">
+              <button className="danger-button" onClick={handleDeleteRestaurant}>
                 Delete Restaurant
-              </button><br></br>
-              <Link to={`/restaurants/${restaurantID}/edit`}>Edit Restaurant</Link>{" "}
-              <Link to={`/restaurants/${restaurantID}/create-item`}>Create Dish</Link>{" "}
-            </>
+              </button>
+              <Link className="action-link" to={`/restaurants/${restaurantID}/edit`}>Edit Restaurant</Link>
+              <Link className="action-link" to={`/restaurants/${restaurantID}/create-item`}>Create Dish</Link>
+            </div>
           ) : null}
         </>
       ) : null}
@@ -122,12 +131,13 @@ function RestaurantDetails() {
 
 
 
+      <section className="menu-grid">
       { menuItems && menuItems.map((oneMenuItem) => (
-        <div key={oneMenuItem._id}>
+        <div className="menu-card" key={oneMenuItem._id}>
           <img src={oneMenuItem.pictureUrl}></img>
           <p>Name: {oneMenuItem.dishName}</p>
           <p>Price: {oneMenuItem.price}</p>
-          <button>Add to Cart</button>
+          <button onClick={()=>{handleAddToCart(oneMenuItem._id)}}>Add to Cart</button>
           {user._id === restaurants.owner._id ? (
             <>
               <Link to={`/restaurants/${restaurantID}/${oneMenuItem._id}/edit`}>Edit Dish</Link>{" "}
@@ -135,11 +145,12 @@ function RestaurantDetails() {
 ) : null}
         </div>
       ))}
+      </section>
 
       <h1>Reviews</h1>
 
       <h2>Place a review!</h2>
-      <form onSubmit={handleSubmit}>
+      <form className="review-form" onSubmit={handleSubmit}>
         <label htmlFor="text">Text:</label>
         <input
           type="text"
@@ -162,9 +173,10 @@ function RestaurantDetails() {
         <button>Create Review</button>
       </form>
 
+      <section className="review-list">
       {reviews &&
         reviews.map((oneReview) => (
-          <div key={oneReview._id}>
+          <div className="review-card" key={oneReview._id}>
             <p>
               Review by {oneReview.user.username} at {oneReview.createdAt}
             </p>
@@ -172,6 +184,7 @@ function RestaurantDetails() {
             <p>Rating: {oneReview.rating}</p>
           </div>
         ))}
+      </section>
     </div>
   );
 }

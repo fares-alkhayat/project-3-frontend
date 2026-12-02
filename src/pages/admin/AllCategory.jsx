@@ -49,7 +49,7 @@ function AllCategory() {
                 >
                   Delete category
                 </button>
-                <Link to={`/edit/category/${oneCategory._d}`}>
+                <Link to={`/edit/category/${oneCategory._id}`}>
                   Edit category
                 </Link>
               </div>

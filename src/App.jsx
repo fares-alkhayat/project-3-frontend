@@ -29,7 +29,7 @@ function App() {
         <Route path="/restaurants/create" element={<ProtectedRoute><CreateRestaurant/></ProtectedRoute>}></Route>
         <Route path="/restaurants/:restaurantID" element={<ProtectedRoute><RestaurantDetails/></ProtectedRoute>}></Route>
         <Route path="/restaurants/:restaurantID/create-item" element={<ProtectedRoute><CreateMenuItem/></ProtectedRoute>}></Route>
-        <Route path="/restaurants/:restaurantID/:menuItemID/edit-item" element={<ProtectedRoute><EditMenuItem/></ProtectedRoute>}></Route>
+        <Route path="/restaurants/:restaurantID/:menuItemID/edit" element={<ProtectedRoute><EditMenuItem/></ProtectedRoute>}></Route>
         <Route path="/restaurants/:restaurantID/edit" element={<ProtectedRoute><EditRestaurant/></ProtectedRoute>}></Route>
         <Route path="/cart/" element={<ProtectedRoute><Cart/></ProtectedRoute>}></Route>
       </Routes>

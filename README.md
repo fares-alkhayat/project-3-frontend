@@ -105,13 +105,16 @@ http://localhost:5173
 | Route                       | Page              | Access         |
 | --------------------------- | ----------------- | -------------- |
 | `/`                         | Home page         | Public         |
-| `/register`                 | Registration page | Public         |
-| `/login`                    | Login page        | Public         |
-| `/products`                 | Product list      | Public         |
-| `/products/:productId`      | Product details   | Public         |
-| `/products/new`             | Create product    | Authenticated  |
-| `/products/:productId/edit` | Edit product      | Owner or admin |
-| `*`                         | Not-found page    | Public         |
+| `/sign-up`                 | Registration page | Public         |
+| `/sign-in`                    | Login page        | Public         |
+| `/restaurants`                 | Restaurant list      | Public         |
+| `/restaurants/:restaurantID`      | Restaurant details, menu, reviews   | Public         |
+| `/restaurants/create`             | Create restaurant    | Authenticated  |
+| `/restaurants/:restaurantID/edit` | Edit restaurant      | Owner |
+| `/restaurants/:restaurantID/create-item` | Create menu item      | Owner |
+| `/restaurants/:restaurantID/edit-item` | Edit menu item      | Owner |
+
+| `*`                            | Not-found page    | Public         |
 
 
 ## User Stories

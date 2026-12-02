@@ -33,7 +33,12 @@ export async function getMenuItems(restaurantID) {
     return response.data
 }
 
-export async function addMenuItems(restaurantID) {
+export async function getOneMenuItem(restaurantID, menuItemID){
+    const response = await api.get(`/restaurants/${restaurantID}/${menuItemID}`)
+    return response.data
+}
+
+export async function addMenuItems(restaurantID){
     const response = await api.post(`/restaurants/${restaurantID}/`)
     return response.data
 }

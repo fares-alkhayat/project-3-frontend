@@ -17,6 +17,11 @@ import ApproveRestaurant from "./pages/admin/ApproveRestaurant";
 import AdminUsers from "./pages/admin/AdminUsers";
 import CreateCategory from "./pages/admin/CreateCategory";
 import AllCategory from "./pages/admin/AllCategory";
+import CreateMenuItem from "./pages/Restaurants/CreateMenuItem";
+import EditMenuItem from "./pages/Restaurants/EditMenuItem";
+
+import Cart from "./pages/Cart/Cart"
+
 function App() {
   return (
     <div>
@@ -114,6 +119,13 @@ function App() {
             </ProtectedRoute>
           }
         ></Route>
+        <Route path="/restaurants" element={<ProtectedRoute><RestaurantList/></ProtectedRoute>}></Route>
+        <Route path="/restaurants/create" element={<ProtectedRoute><CreateRestaurant/></ProtectedRoute>}></Route>
+        <Route path="/restaurants/:restaurantID" element={<ProtectedRoute><RestaurantDetails/></ProtectedRoute>}></Route>
+        <Route path="/restaurants/:restaurantID/create-item" element={<ProtectedRoute><CreateMenuItem/></ProtectedRoute>}></Route>
+        <Route path="/restaurants/:restaurantID/:menuItemID/edit-item" element={<ProtectedRoute><EditMenuItem/></ProtectedRoute>}></Route>
+        <Route path="/restaurants/:restaurantID/edit" element={<ProtectedRoute><EditRestaurant/></ProtectedRoute>}></Route>
+        <Route path="/cart/" element={<ProtectedRoute><Cart/></ProtectedRoute>}></Route>
       </Routes>
     </div>
   );

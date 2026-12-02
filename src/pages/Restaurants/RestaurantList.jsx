@@ -21,15 +21,21 @@ function RestaurantList() {
   },[])
 
   return (
-    <div>
-      <h1>All Restaurants</h1>
+    <div className="restaurant-listing-page">
+      <header className="page-heading">
+        <p className="eyebrow">THE GOOD STUFF</p>
+        <h1>All <span>restaurants.</span></h1>
+        <p className="page-intro">Pick a place. Find a dish. Make it a night.</p>
+      </header>
 
-      {restaurants.map((oneRestaurant)=>
-      <div key={oneRestaurant._id}>
-        <h2>{oneRestaurant.restaurantName}</h2>
-        <Link to={`/restaurants/${oneRestaurant._id}`}>See details</Link>
-    </div>
-  )}
+      <div className="restaurant-grid">
+        {restaurants.map((oneRestaurant)=>
+          <div className="restaurant-card" key={oneRestaurant._id}>
+            <h2>{oneRestaurant.restaurantName}</h2>
+            <Link to={`/restaurants/${oneRestaurant._id}`}>See details <span aria-hidden="true">↗</span></Link>
+          </div>
+        )}
+      </div>
 </div>
 )
 }

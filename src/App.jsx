@@ -12,6 +12,7 @@ import RestaurantDetails from "./pages/Restaurants/RestaurantDetails";
 import EditRestaurant from "./pages/Restaurants/EditRestaurant";
 import RestaurantMenu from "./pages/Menus/RestaurantMenu";
 import CreateMenuItem from "./pages/Restaurants/CreateMenuItem";
+
 import ApproveRestaurant from "./pages/admin/ApproveRestaurant";
 import AdminUsers from "./pages/admin/AdminUsers";
 import CreateCategory from "./pages/admin/CreateCategory";
@@ -20,11 +21,14 @@ import EditMenuItem from "./pages/Restaurants/EditMenuItem";
 import Cart from "./pages/Cart/Cart";
 import EditCategory from "./pages/admin/EditCategory";
 
+import "./App.css";
+
 function App() {
   return (
-    <div>
+    <div className="site-app">
       <Navbar />
-      <Routes>
+      <div className="site-content">
+        <Routes>
         <Route path="/" element={<Homepage />} />
         <Route path="/sign-up" element={<SignupPage />} />
         <Route path="/sign-in" element={<SignInPage />} />
@@ -117,71 +121,15 @@ function App() {
             </ProtectedRoute>
           }
         ></Route>
-        <Route
-          path="/restaurants"
-          element={
-            <ProtectedRoute>
-              <RestaurantList />
-            </ProtectedRoute>
-          }
-        ></Route>
-        <Route
-          path="/restaurants/create"
-          element={
-            <ProtectedRoute>
-              <CreateRestaurant />
-            </ProtectedRoute>
-          }
-        ></Route>
-        <Route
-          path="/restaurants/:restaurantID"
-          element={
-            <ProtectedRoute>
-              <RestaurantDetails />
-            </ProtectedRoute>
-          }
-        ></Route>
-        <Route
-          path="/restaurants/:restaurantID/create-item"
-          element={
-            <ProtectedRoute>
-              <CreateMenuItem />
-            </ProtectedRoute>
-          }
-        ></Route>
-        <Route
-          path="/restaurants/:restaurantID/:menuItemID/edit-item"
-          element={
-            <ProtectedRoute>
-              <EditMenuItem />
-            </ProtectedRoute>
-          }
-        ></Route>
-        <Route
-          path="/restaurants/:restaurantID/edit"
-          element={
-            <ProtectedRoute>
-              <EditRestaurant />
-            </ProtectedRoute>
-          }
-        ></Route>
-        <Route
-          path="/cart/"
-          element={
-            <ProtectedRoute>
-              <Cart />
-            </ProtectedRoute>
-          }
-        ></Route>
-        <Route
-          path="/edit/category/:categoryID"
-          element={
-            <ProtectedRoute>
-              <EditCategory />
-            </ProtectedRoute>
-          }
-        ></Route>
-      </Routes>
+        <Route path="/restaurants" element={<ProtectedRoute><RestaurantList/></ProtectedRoute>}></Route>
+        <Route path="/restaurants/create" element={<ProtectedRoute><CreateRestaurant/></ProtectedRoute>}></Route>
+        <Route path="/restaurants/:restaurantID" element={<ProtectedRoute><RestaurantDetails/></ProtectedRoute>}></Route>
+        <Route path="/restaurants/:restaurantID/create-item" element={<ProtectedRoute><CreateMenuItem/></ProtectedRoute>}></Route>
+        <Route path="/restaurants/:restaurantID/:menuItemID/edit" element={<ProtectedRoute><EditMenuItem/></ProtectedRoute>}></Route>
+        <Route path="/restaurants/:restaurantID/edit" element={<ProtectedRoute><EditRestaurant/></ProtectedRoute>}></Route>
+        <Route path="/cart/" element={<ProtectedRoute><Cart/></ProtectedRoute>}></Route>
+        </Routes>
+      </div>
     </div>
   );
 }

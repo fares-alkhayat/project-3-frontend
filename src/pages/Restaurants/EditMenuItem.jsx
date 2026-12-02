@@ -1,5 +1,5 @@
 import React from 'react'
-import { useState } from "react"
+import { useState, useEffect } from "react";
 import { useNavigate, useParams } from "react-router"
 import { getOneMenuItem, editMenuItems } from "../../services/restaurantService"
 
@@ -12,10 +12,12 @@ function EditMenuItem() {
 
   const navigate = useNavigate()
   const { menuItemID } = useParams();
+  const { restaurantID } = useParams();
 
   async function loadMenuItem() {
-    const response = await getOneMenuItem(menuItemID);
-    setFormData(response.menuItem)
+    const response = await getOneMenuItem(restaurantID, menuItemID);
+    console.log('load item', response)
+    setFormData(response)
   }
   
 useEffect(() => {
@@ -28,16 +30,16 @@ useEffect(() => {
   
     async function handleSubmit(event){
       event.preventDefault()
-
-    const response = await editMenuItems(formData)
-    navigate('/restaurants/:restaurantID')
+      console.log('attemting to submit')
+    const response = await editMenuItems(restaurantID, menuItemID, formData)
+    navigate(`/restaurants/${restaurantID}`)
 
     }
 
   return (
     <div>
 
-    <h1>Create Menu Item</h1>
+    <h1>Edit Menu Item</h1>
 
       <form onSubmit={handleSubmit}>
 

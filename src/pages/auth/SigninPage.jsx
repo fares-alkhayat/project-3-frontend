@@ -30,13 +30,15 @@ const SignInForm = ({}) => {
       setUser(signedInUser);
       if (signedInUser?.role === "restaurant") {
         const response = await doesUserHaveRestaurant();
-        if (response?.owner === user._id) {
+        if (response?.owner === signedInUser._id) {
           navigate("/");
         } else {
           navigate("/restaurants/create");
         }
       } else if (signedInUser?.role === "user") {
         navigate("/dashboard");
+      } else if (signedInUser?.role === "admin") {
+        navigate("/");
       }
     } catch (err) {
       console.log(`Error: ${err}`);

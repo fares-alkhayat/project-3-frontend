@@ -1,14 +1,14 @@
-# Project Name Frontend
+# QuickBite
 
 ## Overview
 
-Give quick overview on how it works and how the user can use it
+QuickBite is a food delivery service that serves all kinds of cuisines and food from anywhere in the world.
 
 ## Live Application
 
 - **Frontend:** Deployed frontend
 - **Backend API:** Deployed Backend
-- **Backend Repository:** Backend Github Repository
+- **Backend Repository:** [Backend Github Repository](https://github.com/fares-alkhayat/project-3-backend)
 
 ## Screenshots
 
@@ -23,24 +23,20 @@ Give quick overview on how it works and how the user can use it
 
 ## Technologies Used
 
-- React
-- Vite
+- React v19.2.8
+- Vite v8.4.0
+- Nodemon v3.1.14
 - React Router
 - Axios
-- CSS or CSS Modules
-
-Only include ones you used on frontend
+- CSS3 or CSS Modules
 
 ## Features
 
 - User registration and login
 - Protected routes
-- etc.
-
+- Admin and restaurant roles
 
 ## Project Structure
-
-If you have different structure than this then add or remove from it
 
 ```text
 src/
@@ -51,7 +47,9 @@ src/
 ├── services/
 ├── styles/
 ├── App.jsx
+├── App.css
 └── main.jsx
+├── main.css
 ```
 
 ## Getting Started
@@ -119,16 +117,31 @@ http://localhost:5173
 
 ## User Stories
 
+1. a. The user should create a user account if he/she is a user.
+
+b. The restaurant should create a restaurant account if a person or a company runs a restaurant.
+
+2. The user/restaurant should log in to their respective accounts.
+
+3. A user can be able to view restaurants, menus and make reviews to the restaurants.
+
+4. A user can add food to the cart and order them without problem.
+
+5. A restaurant can be able to create restaurant folders and make food and details publicly available (if approved by the admin).
 
 ## Future Enhancements
 
+...
 
 ## Team Members
 
 | Name         | GitHub           |
 | ------------ | ---------------- |
-| Student Name | [GitHub profile] |
-| Student Name | [GitHub profile] |
+| Fares Alkhayat | fares-alkhayat |
+| Husain Mandeel | husain-ahmed-123 |
+| Redha Mohammed | redha-moh3 |
 
 
 ## Credits
+
+© 2026 Fares Alkhayat, Husain Mandeel and Redha Mohammed. All rights reserved.

@@ -3,7 +3,7 @@ import { useEffect, useState } from "react"
 import { getCart } from "../../services/cartService"
 
 function Cart() {
-  const [cart, setCart] = useState(null)
+  const [cart, setCart] = useState()
 
   async function loadCart() {
     const response = await getCart()

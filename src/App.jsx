@@ -11,8 +11,7 @@ import CreateRestaurant from "./pages/Restaurants/CreateRestaurant";
 import RestaurantDetails from "./pages/Restaurants/RestaurantDetails";
 import EditRestaurant from "./pages/Restaurants/EditRestaurant";
 import RestaurantMenu from "./pages/Menus/RestaurantMenu";
-import Cart from "./pages/Cart/Cart";
-import CreateMenuItem from "./pages/Restaurants/CreateMenuItem";
+
 import ApproveRestaurant from "./pages/admin/ApproveRestaurant";
 import AdminUsers from "./pages/admin/AdminUsers";
 import CreateCategory from "./pages/admin/CreateCategory";

@@ -3,7 +3,8 @@ import { useNavigate, useParams } from "react-router";
 import {
   createRestaurant,
   getAllCategory,
-  getRestaurantById
+  getRestaurantById,
+  updateRestaurantById
 } from "../../services/restaurantService";
 
 function EditRestaurant() {
@@ -49,7 +50,7 @@ function EditRestaurant() {
   async function handleSubmit(event) {
     try {
       event.preventDefault();
-      const response = await createRestaurant(formData);
+      const response = await updateRestaurantById(restaurantID,formData);
       navigate("/");
     } catch (err) {
       setError(err.response.data.message);

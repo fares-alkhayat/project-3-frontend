@@ -30,11 +30,14 @@ function CreateMenuItem() {
     }}
 
   return (
-    <div>
+    <div className="menu-form-page">
+      <header className="page-heading">
+        <p className="eyebrow">ADD SOMETHING DELICIOUS</p>
+        <h1>Create a <span>menu item.</span></h1>
+        <p className="page-intro">Put a new favorite on the menu.</p>
+      </header>
 
-    <h1>Create Menu Item</h1>
-
-      <form onSubmit={handleSubmit}>
+      <form className="menu-form" onSubmit={handleSubmit}>
 
         <label htmlFor="title">Dish Name:</label>
         <input 
@@ -64,6 +67,7 @@ function CreateMenuItem() {
         />
 
         <button>Create Menu Item</button>
+        <p className="error">{error}</p>
     </form>
     </div>
   )

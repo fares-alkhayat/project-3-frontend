@@ -43,9 +43,10 @@ function EditCategory() {
     }
   }
   return (
-    <div>
-      <h1>create a category</h1>
-      <form onSubmit={putCategory}>
+    <div className="admin-page">
+      <p className="eyebrow">QUICK BITE CONTROL ROOM</p>
+      <h1>Edit <span>category.</span></h1>
+      <form className="admin-form" onSubmit={putCategory}>
         <label htmlFor="category">Category :</label>
         <input
           name="category"
@@ -57,7 +58,7 @@ function EditCategory() {
         ></input>
         <button>Edit category</button>
       </form>
-      <p>{error}</p>
+      <p className="error">{error}</p>
     </div>
   );
 }

@@ -8,38 +8,51 @@
   top: 0;
   display: flex;
   align-items: center;
-  gap: clamp(0.35rem, 2vw, 1.5rem);
-  min-height: 76px;
-  padding: 0 clamp(1.25rem, 5vw, 5rem);
+  justify-content: space-between;
+  gap: 1.5rem;
+  min-height: 78px;
+  padding: 0 clamp(1.25rem, 4vw, 4rem);
   border-bottom: 1px solid var(--color-line);
   background: rgba(23, 19, 22, 0.84);
   backdrop-filter: blur(18px);
 }
 
-.site-nav > link {
-  display: none;
+.nav-links {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: clamp(0.4rem, 1.2vw, 1.15rem);
 }
 
-.site-nav a {
+.site-nav .nav-links a {
+  display: inline-flex;
+  min-height: 40px;
+  align-items: center;
+  padding: 0.55rem 0.75rem;
+  border: 1px solid transparent;
+  border-radius: 999px;
   color: var(--color-muted);
-  font-size: 0.92rem;
+  font-size: 0.86rem;
   font-weight: 600;
   text-decoration: none;
-  transition: color 160ms ease, transform 160ms ease;
+  white-space: nowrap;
+  transition: color 160ms ease, background 160ms ease, border-color 160ms ease;
 }
 
-.site-nav a:hover {
+.site-nav .nav-links a:hover {
+  border-color: var(--color-line);
   color: var(--color-lime);
-  transform: translateY(-1px);
+  background: rgba(215, 243, 106, 0.06);
 }
 
 .site-nav .nav-brand {
-  margin-right: auto;
+  flex: 0 0 auto;
   color: var(--color-text);
   font-family: "Space Grotesk", sans-serif;
-  font-size: 1.2rem;
+  font-size: 1.35rem;
   font-weight: 700;
   letter-spacing: -0.06em;
+  text-decoration: none;
 }
 
 .nav-brand span {
@@ -58,12 +71,43 @@
   cursor: pointer;
   font-weight: 700;
   transition: background 160ms ease, color 160ms ease, transform 160ms ease;
+  white-space: nowrap;
 }
 
 .site-nav button:hover {
   color: var(--color-bg);
   background: var(--color-coral);
   transform: translateY(-1px);
+}
+
+.site-nav .nav-links button {
+  width: auto;
+}
+
+.dashboard-page {
+  min-height: 45vh;
+  padding: clamp(1.5rem, 4vw, 3rem);
+  border: 1px solid var(--color-line);
+  border-radius: 28px;
+  background:
+    radial-gradient(ellipse at 100% 0, rgba(215, 243, 106, 0.11), transparent 28rem),
+    linear-gradient(145deg, rgba(255, 255, 255, 0.045), transparent 60%),
+    var(--color-surface);
+}
+
+.dashboard-page h1 {
+  max-width: 760px;
+}
+
+.dashboard-page > a {
+  display: inline-flex;
+  min-height: 48px;
+  align-items: center;
+  padding: 0.8rem 1.25rem;
+  border-radius: 999px;
+  color: #201a1d !important;
+  background: var(--color-lime);
+  text-decoration: none;
 }
 
 .site-content {
@@ -132,6 +176,18 @@
   max-width: 700px !important;
 }
 
+.menu-form {
+  max-width: 700px !important;
+}
+
+.admin-form {
+  max-width: 560px !important;
+}
+
+.restaurant-menu-page .menu-card {
+  min-width: 0;
+}
+
 .restaurant-form > p {
   margin: 0;
 }
@@ -173,7 +229,8 @@
 }
 
 .restaurant-grid,
-.menu-grid {
+.menu-grid,
+.admin-card-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr));
   gap: 1.2rem;
@@ -181,6 +238,7 @@
 
 .restaurant-card,
 .menu-card,
+.admin-card,
 .cart-item,
 .review-card {
   position: relative;
@@ -211,6 +269,7 @@
 
 .restaurant-card:hover,
 .menu-card:hover,
+.admin-card:hover,
 .cart-item:hover,
 .review-card:hover {
   border-color: rgba(215, 243, 106, 0.45);
@@ -220,6 +279,52 @@
 .restaurant-card h2,
 .menu-card h2 {
   margin: 0 0 1rem;
+}
+
+.admin-page > h1,
+.admin-page > h2 {
+  margin-bottom: 2rem;
+}
+
+.admin-card p {
+  margin: 0.4rem 0 1rem;
+}
+
+.admin-card button + a,
+.admin-card a + button {
+  margin-left: 0.5rem;
+}
+
+.admin-card .status-label {
+  display: inline-flex;
+  padding: 0.35rem 0.7rem;
+  border: 1px solid rgba(215, 243, 106, 0.28);
+  border-radius: 999px;
+  color: var(--color-lime);
+  background: rgba(215, 243, 106, 0.07);
+  font-size: 0.76rem;
+  font-weight: 700;
+}
+
+.admin-card .danger-button {
+  color: #fff3ef;
+  background: #a63e36;
+}
+
+.admin-card .danger-button:hover {
+  background: #cf5147;
+}
+
+.site-content .admin-card-grid form {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.site-content .admin-card-grid form button {
+  margin-top: 0.5rem;
 }
 
 .restaurant-card a,
@@ -434,21 +539,34 @@
 
 @media (max-width: 640px) {
   .site-nav {
-    min-height: 68px;
-    gap: 0.75rem;
-    padding: 0 1rem;
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 0.5rem;
+    min-height: auto;
+    padding: 0.85rem 1rem 0.75rem;
   }
 
-  .site-nav a {
-    font-size: 0.78rem;
+  .nav-links {
+    width: 100%;
+    justify-content: flex-start;
+    gap: 0.25rem;
+    overflow-x: auto;
+    padding-bottom: 0.15rem;
+    scrollbar-width: thin;
   }
 
   .site-nav .nav-brand {
-    font-size: 1rem;
+    font-size: 1.15rem;
   }
 
   .nav-brand span {
     font-size: 0.65rem;
+  }
+
+  .site-nav .nav-links a {
+    min-height: 36px;
+    padding: 0.4rem 0.65rem;
+    font-size: 0.76rem;
   }
 
   .site-nav button {

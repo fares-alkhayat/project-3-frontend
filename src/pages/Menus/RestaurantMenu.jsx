@@ -18,10 +18,14 @@ function RestaurantMenu() {
   },[])
 
   return (
-    <div>
+    <div className="restaurant-menu-page">
+      <header className="page-heading">
+        <p className="eyebrow">FRESH FROM THE KITCHEN</p>
+        <h1>Restaurant <span>menu.</span></h1>
+      </header>
+      <div className="menu-grid">
       {menuItems.map((oneRestaurant, oneMenuItem)=>
-      <div key={oneMenuItem._id}>
-      <h1>Restaurant Menu: {oneRestaurant.name}</h1>
+      <div className="menu-card" key={oneMenuItem._id}>
 
 
         <img src={oneMenuItem.pictureUrl}></img>
@@ -31,6 +35,7 @@ function RestaurantMenu() {
         <button>Delete Dish</button>
     </div>
   )}
+    </div>
     </div>
   )
 }

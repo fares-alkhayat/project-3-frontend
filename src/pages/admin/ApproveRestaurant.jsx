@@ -47,40 +47,32 @@ function ApproveRestaurant() {
     loadRestaurants();
   }, []);
   return (
-    <div>
-      <h2>admin panel</h2>
+    <div className="admin-page">
+      <p className="eyebrow">QUICK BITE CONTROL ROOM</p>
+      <h1>Restaurant <span>approvals.</span></h1>
       {restaurants.length > 0 ? (
-        restaurants.map((oneRestaurant) => (
-          <div key={oneRestaurant._id}>
-            <p>restaurant name :{oneRestaurant.restaurantName}</p>
-            <p>owner : {oneRestaurant.owner.username}</p>
-            <p>
+        <div className="admin-card-grid">
+          {restaurants.map((oneRestaurant) => (
+            <div className="admin-card" key={oneRestaurant._id}>
+              <span className="status-label">{oneRestaurant.isApproved ? "Approved" : "Needs approval"}</span>
+              <h2>{oneRestaurant.restaurantName}</h2>
+              <p>Owner: {oneRestaurant.owner.username}</p>
               {oneRestaurant.isApproved ? (
-                /*  <p>Approved</p> */
-                <button
-                  onClick={() => {
-                    disapprove(oneRestaurant._id);
-                  }}
-                >
-                  disapprove
+                <button className="danger-button" onClick={() => disapprove(oneRestaurant._id)}>
+                  Disapprove
                 </button>
               ) : (
-                <button
-                  onClick={() => {
-                    approve(oneRestaurant._id);
-                  }}
-                >
+                <button onClick={() => approve(oneRestaurant._id)}>
                   Approve
                 </button>
-                /* <p>not approved</p> */
               )}
-            </p>
-          </div>
-        ))
+            </div>
+          ))}
+        </div>
       ) : (
         <p>No restaurants to show</p>
       )}
-      <p>{error}</p>
+      <p className="error">{error}</p>
     </div>
   );
 }

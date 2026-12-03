@@ -34,32 +34,30 @@ function AllCategory() {
     }
   }
   return (
-    <div>
-      <h1>All categories</h1>
+    <div className="admin-page">
+      <p className="eyebrow">QUICK BITE CONTROL ROOM</p>
+      <h1>Food <span>categories.</span></h1>
       {category.length > 0 ? (
-        <>
+        <div className="admin-card-grid">
           {category.map(
             (oneCategory) => (
-              <div key={oneCategory._id}>
-                <p>category name : {oneCategory.category}</p>
-                <button
-                  onClick={() => {
-                    deletes(oneCategory._id);
-                  }}
-                >
+              <div className="admin-card" key={oneCategory._id}>
+                <h2>{oneCategory.category}</h2>
+                <button className="danger-button" onClick={() => deletes(oneCategory._id)}>
                   Delete category
                 </button>
-                <Link to={`/edit/category/${oneCategory._id}`}>
+                <Link className="action-link" to={`/edit/category/${oneCategory._id}`}>
                   Edit category
                 </Link>
               </div>
             ),
             [],
           )}
-        </>
+        </div>
       ) : (
         <p>No categories to show</p>
       )}
+      <p className="error">{error}</p>
     </div>
   );
 }

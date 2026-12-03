@@ -37,11 +37,14 @@ useEffect(() => {
     }
 
   return (
-    <div>
+    <div className="menu-form-page">
+      <header className="page-heading">
+        <p className="eyebrow">MAKE IT JUST RIGHT</p>
+        <h1>Edit a <span>menu item.</span></h1>
+        <p className="page-intro">Refresh the details for this dish.</p>
+      </header>
 
-    <h1>Edit Menu Item</h1>
-
-      <form onSubmit={handleSubmit}>
+      <form className="menu-form" onSubmit={handleSubmit}>
 
         <label htmlFor="title">Dish Name:</label>
         <input 

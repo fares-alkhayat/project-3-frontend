@@ -48,35 +48,27 @@ function AdminUsers() {
     loadUsers();
   }, []);
   return (
-    <div>
-      <h2>admin panel</h2>
+    <div className="admin-page">
+      <p className="eyebrow">QUICK BITE CONTROL ROOM</p>
+      <h1>Manage <span>users.</span></h1>
       {users.length > 0 ? (
-        users.map((oneUser) => (
-          <div key={oneUser._id}>
-            <p>username : {oneUser.username}</p>
-            {oneUser.isDeleted ? (
-              <button
-                onClick={() => {
-                  restore(oneUser._id);
-                }}
-              >
-                restore
-              </button>
-            ) : (
-              <button
-                onClick={() => {
-                  deletes(oneUser._id);
-                }}
-              >
-                delete
-              </button>
-            )}
-          </div>
-        ))
+        <div className="admin-card-grid">
+          {users.map((oneUser) => (
+            <div className="admin-card" key={oneUser._id}>
+              <span className="status-label">{oneUser.isDeleted ? "Inactive" : "Active"}</span>
+              <h2>{oneUser.username}</h2>
+              {oneUser.isDeleted ? (
+                <button onClick={() => restore(oneUser._id)}>Restore account</button>
+              ) : (
+                <button className="danger-button" onClick={() => deletes(oneUser._id)}>Deactivate account</button>
+              )}
+            </div>
+          ))}
+        </div>
       ) : (
-        <p>NO users to show</p>
+        <p>No users to show</p>
       )}
-      <p>{error}</p>
+      <p className="error">{error}</p>
     </div>
   );
 }
